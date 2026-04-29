@@ -1,0 +1,2 @@
+2024-05-21 14:15:22 [ERROR] PATH: C:/project/app.py LINE: 42 - Критический сбой при расчете цены
+2024-05-21 14:20:01 [ERROR] PATH: C:/project/db.py LINE: 12 - Не удалось подключиться к MySQL

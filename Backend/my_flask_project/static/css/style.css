@@ -1,0 +1,286 @@
+/* ==========================================
+   1. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ И ТЕМЫ
+   ========================================== */
+:root {
+    /* Светлая тема (по умолчанию) */
+    --primary: #007bff;
+    --primary-hover: #0056b3;
+    --bg-body: #f4f7f6;
+    --bg-card: #ffffff;
+    --bg-header: #1a1a1a;
+    --text-main: #333333;
+    --text-muted: #777777;
+    --card-border: #eeeeee;
+    --accent: #27ae60;
+    --danger: #ef4444;
+}
+
+/* Темная тема (активируется через класс .dark-mode на body) */
+body.dark-mode {
+    --bg-body: #121212;
+    --bg-card: #1e1e1e;
+    --bg-header: #1a1a1a;
+    --text-main: #e0e0e0;
+    --text-muted: #aaaaaa;
+    --card-border: #333333;
+}
+
+/* ==========================================
+   2. ОБЩИЕ СТИЛИ (RESET)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==========================================
+   3. ШАПКА И НАВИГАЦИЯ
+   ========================================== */
+header {
+    background-color: var(--bg-header);
+    color: white;
+    padding: 15px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo span { color: var(--primary); }
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: var(--primary);
+}
+
+/* Поиск */
+.search-bar {
+    display: flex;
+    flex: 0 1 400px;
+    margin: 0 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 8px 15px;
+    border: 1px solid var(--card-border);
+    background: var(--bg-card);
+    color: var(--text-main);
+    border-radius: 20px 0 0 20px;
+    outline: none;
+}
+
+.search-bar button {
+    border: 1px solid var(--card-border);
+    border-left: none;
+    background: var(--bg-body);
+    padding: 0 15px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+/* Бейдж корзины */
+.cart-icon-count, .cart-count {
+    background: var(--danger);
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 11px;
+    position: relative;
+    top: -10px;
+    left: -5px;
+}
+
+/* ==========================================
+   4. ВИТРИНА И КАРТОЧКИ ТОВАРОВ
+   ========================================== */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+    margin-bottom: 15px;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.price {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 10px 0;
+}
+
+/* Кнопки покупки */
+.buy-btn, .btn-add {
+    width: 100%;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.buy-btn:hover, .btn-add:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-add:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================
+   5. МОДАЛЬНОЕ ОКНО И ФОРМЫ
+   ========================================== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+}
+
+.modal-content {
+    background: var(--bg-card);
+    color: var(--text-main);
+    margin: 10% auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 450px;
+    border-radius: 15px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+}
+
+#order-form {
+    background: var(--bg-card);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+}
+
+#order-form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    background: var(--bg-body);
+    border: 1px solid var(--card-border);
+    color: var(--text-main);
+    border-radius: 6px;
+}
+
+/* ==========================================
+   6. КОНТАКТЫ
+   ========================================== */
+.contact-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 15px;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.contact-item a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* ==========================================
+   7. АДАПТИВНОСТЬ (MOBILE)
+   ========================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .search-bar {
+        width: 100%;
+        margin: 10px 0;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* На мобилках меню часто скрывают под "бургер", 
+       но для простоты мы просто сделаем его в ряд */
+    .nav {
+        font-size: 14px;
+    }
+}

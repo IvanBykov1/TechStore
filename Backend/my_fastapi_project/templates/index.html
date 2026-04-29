@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechStore — Магазин электроники</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Иконки (FontAwesome) -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        /* Минимальные стили для модального окна, если их нет в style.css */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+        .modal-content {
+            background-color: var(--bg-color, #fff);
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 15px;
+            width: 80%;
+            max-width: 500px;
+            color: var(--text-color, #000);
+        }
+        .dark-mode {
+            --bg-color: #1a2a3a;
+            --text-color: #fff;
+            background-color: #1a2a3a;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-top">
+        <h1>🎁 TechStore</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <div class="contacts-top" id="contacts">
+            <span>📞 +7 (999) 123-45-67</span> | <span>✉️ info@techstore.ru</span>
+            <div class="social-icons">
+                <a href="https://discord.gg/CgkRecQBzm"><i class="fab fa-discord"></i></a>
+                <a href="https://pin.it/114aLW8Au"><i class="fab fa-pinterest"></i></a>
+            </div>
+            <button id="theme-toggle" class="theme-btn">
+                <span class="sun">☀️</span> / <span class="moon">🌙</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="header-bottom">
+        <div class="search-bar">
+            <input type="text" placeholder="Найти товары...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+        <div class="nav-icons">
+            <a href="register.html">Войти</a>
+            <a href="#" onclick="openCart()" class="cart-icon">
+                🛒 <span id="cart-count-badge">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+    <main class="products">
+        <div class="product-card">
+            <img src="https://mobi-s.ru/wp-content/uploads/2018/01/iphone-foto_0000s_0001s_0003_30030163b2.jpg" alt="Смартфон X">
+            <h3>Смартфон X</h3>
+            <p class="price">45 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card">
+            <img src="https://ipixel.ru/upload/iblock/401/5vhtwoquvei8kbeb2o664jpg55l2f6ne.jpg" alt="Наушники Pro">
+            <h3>Наушники Pro</h3>
+            <p class="price">12 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+            <!-- Товар 3 -->
+        <div class="product-card">
+            <img src="https://irkutsk.xiaomi-sib.ru/media/cache/thumb_540_600/media/product_variant_image/815//012e79f9da8f9554e9f16a3618b14682e2f09952.jpg" alt="Часы">
+            <h3>Смарт-часы 5</h3>
+            <p class="price">22 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <!-- Товар 4 -->
+        <div class="product-card">
+            <img src="https://img.05.ru/resize/vzTWtRu2yinQHvgbt3x4IhA7-2yYhn-dQG4wqvumzTE//rs:fit:2159:1276:0:0/q:80/bG9jYWw6Ly8vdXBsb2FkL2libG9jay8wMDAwMDE5MzUyMC8xMy5qcGc" alt="Ноутбук">
+            <h3>Ультрабук Air</h3>
+            <p class="price">95 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <!-- Товар 5 -->
+        <div class="product-card">
+            <img src="https://www.nix.ru/art/pic/web_news/2022/apr/ps1649147812.jpg" alt="Монитор">
+            <h3>Монитор 4K</h3>
+            <p class="price">30 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <!-- Товар 6 -->
+        <div class="product-card">
+            <img src="https://cmsspb.ru/wp-content/uploads/2018/05/kaffit-com-pro_1.png" alt="Кофемашина">
+            <h3>Кофемашина Pro</h3>
+            <p class="price">42 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNw8jnPm2pNpcB8ONV3qRjbsLqn3h1D4zSWg&s" alt="Смартфон">
+            <h3>Смартфон Galaxy</h3>
+            <p class="price">55 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://mobinot.ru/upload/iblock/a1c/73c1h17n26b6u5thrdn8ewz5bmag70m0.jpg" alt="Смартфон">
+            <h3>Google Pixel 8</h3>
+            <p class="price">15 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://cdn.mtscdn.ru/upload/iblock/a3b/Black_1.png" alt="Смартфон">
+            <h3>Xiaomi 13T Pro</h3>
+            <p class="price">27 507 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://s3.e2e4.ru/imgproxy/3550568" alt="Смартфон">
+            <h3>Honor 200 Pro</h3>
+            <p class="price">42 050 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://moneyfromnothing.ru/phones/realme-14-pro/pics/realme-14-pro-white.webp" alt="Смартфон">
+            <h3>Realme 14 Pro</h3>
+            <p class="price">21 055 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://www.coxo.ru/upload/opt/iblock/737/yef8mcklindergna76sz3mkms3y3wfzr/ccfe9547_40d3_11ee_a429_00155d7d1c00_31123676_4656_11ee_a429_00155d7d1c00.resize1_100kb_500px.webp" alt="Смартфон">
+            <h3>HP 250 g9</h3>
+            <p class="price">49 999 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://static.insales-cdn.com/r/LJb0kTxz1LQ/rs:fit:1000:0:1/plain/images/products/1/2123/822052939/2024-02-21_19-00-48.png@png" alt="Смартфон">
+            <h3>Acer nitro 5</h3>
+            <p class="price">45 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCgR0MKrtrr-XntoWTQPmsm7yvQLIpa9a0xw&s" alt="Смартфон">
+            <h3>Acer an515 58</h3>
+            <p class="price">155 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <div class="product-card" data-category="phone">
+            <img src="https://ir.ozone.ru/multimedia/c1000/1000342391.jpg" alt="Гарпун Моисеевич">
+            <h3>Гарпун Моисеевич</h3>
+            <p class="price">0 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+    </main>
+
+<main class="container">
+    <h2 class="section-title">Популярные товары</h2>
+    
+    <div class="product-grid">
+        <!-- Карточка 1 -->
+        <div class="product-card" data-category="phone">
+            <img src="https://mobi-s.ru/wp-content/uploads/2018/01/iphone-foto_0000s_0001s_0003_30030163b2.jpg" alt="Смартфон X">
+            <h3>Смартфон X</h3>
+            <p class="price">45 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="product-card" data-category="laptop">
+            <img src="https://img.05.ru/resize/vzTWtRu2yinQHvgbt3x4IhA7-2yYhn-dQG4wqvumzTE//rs:fit:2159:1276:0:0/q:80/bG9jYWw6Ly8vdXBsb2FkL2libG9jay8wMDAwMDE5MzUyMC8xMy5qcGc" alt="Ультрабук Air">
+            <h3>Ультрабук Air</h3>
+            <p class="price">95 000 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+
+        <!-- Карточка 3 (Пример) -->
+        <div class="product-card" data-category="phone">
+            <img src="https://cdn.mtscdn.ru/upload/iblock/a3b/Black_1.png" alt="Xiaomi 13T Pro">
+            <h3>Xiaomi 13T Pro</h3>
+            <p class="price">27 507 ₽</p>
+            <button class="buy-btn">В корзину</button>
+        </div>
+    </div>
+
+    <!-- Форма обратной связи -->
+    <section class="order-form-section">
+        <h3>Оформить заявку</h3>
+        <form id="orderForm">
+            <input type="email" placeholder="Ваш Email" required>
+            <button type="submit">Отправить</button>
+        </form>
+        <p id="formMessage" style="display:none; color: green; margin-top: 10px;">Спасибо! Мы свяжемся с вами.</p>
+    </section>
+</main>
+
+<!-- Модальное окно корзины -->
+<div id="cart-modal" class="modal">
+    <div class="modal-content">
+        <h3>🛒 Ваша корзина</h3>
+        <ul id="cart-items" style="list-style: none; padding: 0;"></ul>
+        <hr>
+        <p><strong>Итого:</strong> <span id="total-price">0</span> ₽</p>
+        <button class="order-btn" onclick="alert('Заказ оформлен!')">Оформить заказ</button>
+        <button onclick="closeCart()">Закрыть</button>
+    </div>
+</div>
+
+<script>
+    // --- ЛОГИКА КОРЗИНЫ ---
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    function updateCartBadge() {
+        const badge = document.getElementById('cart-count-badge');
+        if (badge) badge.innerText = cart.length;
+    }
+
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.product-card');
+            const name = card.querySelector('h3').innerText;
+            // Улучшенный парсинг цены (удаляем всё кроме цифр)
+            const priceText = card.querySelector('.price').innerText;
+            const price = parseInt(priceText.replace(/[^0-9]/g, ''));
+
+            cart.push({ name, price });
+            total += price;
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            alert(`${name} добавлен в корзину!`);
+        });
+    });
+
+    function openCart() {
+        const cartList = document.getElementById('cart-items');
+        const cartModal = document.getElementById('cart-modal');
+        cartModal.style.display = 'block';
+        
+        cartList.innerHTML = '';
+        cart.forEach((item, index) => {
+            const li = document.createElement('li');
+            li.style.marginBottom = "10px";
+            li.innerHTML = `${item.name} - ${item.price.toLocaleString()} ₽ 
+                            <button onclick="removeItem(${index})" style="margin-left:10px">❌</button>`;
+            cartList.appendChild(li);
+        });
+        document.getElementById('total-price').innerText = total.toLocaleString();
+    }
+
+    function closeCart() {
+        document.getElementById('cart-modal').style.display = 'none';
+    }
+
+    window.removeItem = function(index) {
+        total -= cart[index].price;
+        cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        openCart(); // Перерисовываем
+        updateCartBadge();
+    }
+
+    // --- ЛОГИКА ТЕМЫ ---
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+
+    function setTheme(theme) {
+        if (theme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggleBtn.innerHTML = '🌙';
+        } else {
+            body.classList.remove('dark-mode');
+            themeToggleBtn.innerHTML = '☀️';
+        }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        const isDark = body.classList.contains('dark-mode');
+        const newTheme = isDark ? 'light' : 'dark';
+        setTheme(newTheme);
+        localStorage.setItem('theme', newTheme);
+    });
+
+    // --- ИНИЦИАЛИЗАЦИЯ ПРИ ЗАГРУЗКЕ ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        setTheme(savedTheme);
+        updateCartBadge();
+    });
+
+    // --- ОБРАБОТКА ФОРМЫ ---
+    const orderForm = document.getElementById('orderForm');
+    if (orderForm) {
+        orderForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.getElementById('formMessage').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('formMessage').style.display = 'none';
+                this.reset();
+            }, 3000);
+        });
+    }
+</script>
+
+<!-- Твой внешний скрипт, если нужен -->
+<script src="shop.js"></script>
+
+</body>
+</html>

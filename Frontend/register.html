@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Регистрация — TechStore</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #2c3e50; /* Темный фон */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .register-card {
+            background: #bcaaa4; /* Цвет карточки */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            width: 350px;
+            text-align: center;
+        }
+
+        h2 { color: #2c3e50; margin-bottom: 20px; }
+
+        /* Стиль сообщения об ошибке */
+        #error-msg {
+            color: #8b0000;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none; /* Скрыто по умолчанию */
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #8d6e63;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background: #efebe9;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #1a2a3a;
+            box-shadow: 0 0 5px rgba(26, 42, 58, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1a2a3a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background: #2c3e50;
+        }
+
+        .login-link {
+            display: block;
+            margin-top: 15px;
+            color: #1a2a3a;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .login-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-card">
+    <h2>Регистрация</h2>
+    
+    <!-- Сюда JS будет выводить ошибки -->
+    <div id="error-msg"></div>
+
+    <form id="reg-form">
+        <input type="text" id="reg-name" placeholder="Ваше имя" required>
+        <input type="email" id="reg-email" placeholder="Email" required>
+        <input type="password" id="reg-password" placeholder="Пароль" required>
+        <input type="password" id="confirm-password" placeholder="Повторите пароль" required>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+    
+    <a href="index.html" class="login-link">Уже есть аккаунт? Войти</a>
+</div>
+
+<!-- Подключаем логику -->
+<script src="register.js"></script>
+</body>
+</html>

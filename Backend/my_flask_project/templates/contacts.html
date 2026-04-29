@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechStore - Контакты</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Дополнительные стили специально для этой страницы */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .contact-card h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #27ae60;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .icon {
+            font-size: 24px;
+            margin-right: 15px;
+            background: #e8f5e9;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .contact-info strong {
+            display: block;
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .contact-info a, .contact-info span {
+            color: #27ae60;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- В этот контейнер JS вставит данные -->
+    <div id="contact-app"></div>
+
+    <script src="contacts.js"></script>
+</body>
+</html>

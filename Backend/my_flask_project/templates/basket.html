@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Корзина — TechStore</title>
+    <style>
+        /* Основные стили страницы */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .logo-back {
+            text-decoration: none;
+            color: #27ae60;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        h1 { margin: 0; font-size: 24px; }
+
+        /* Стили таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            background-color: #f9f9f9;
+            color: #666;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .item-name { font-weight: 600; color: #2c3e50; }
+        .item-total { font-weight: bold; color: #27ae60; }
+
+        /* Кнопки действий */
+        .btn-delete {
+            background: #ffebee;
+            color: #c0392b;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-delete:hover { background: #c0392b; color: white; }
+
+        /* Итоговый блок */
+        .basket-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+        }
+
+        .total-price {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-order {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-order:hover { background-color: #219150; }
+
+        .btn-clear {
+            background-color: transparent;
+            color: #777;
+            border: 1px solid #ddd;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-clear:hover { background: #eee; }
+
+        /* Пустая корзина */
+        #empty-cart {
+            text-align: center;
+            padding: 60px 0;
+        }
+        #empty-cart h2 { color: #ccc; }
+        .btn-shop {
+            display: inline-block;
+            margin-top: 20px;
+            color: #27ae60;
+            text-decoration: none;
+            border: 2px solid #27ae60;
+            padding: 10px 25px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <a href="catalog.html" class="logo-back">← Назад в каталог</a>
+            <h1>Ваша корзина</h1>
+        </header>
+
+        <!-- Основной контент корзины -->
+        <div id="basket-content">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Товар</th>
+                        <th>Цена за шт.</th>
+                        <th>Кол-во</th>
+                        <th>Сумма</th>
+                        <th>Удалить</th>
+                    </tr>
+                </thead>
+                <tbody id="basket-table-body">
+                    <!-- Сюда JS вставит строки из basket.js -->
+                </tbody>
+            </table>
+
+            <div class="basket-footer">
+                <div class="total-price">
+                    Итого: <span id="basket-total">0</span> ₽
+                </div>
+                <div class="actions">
+                    <button class="btn-clear" onclick="clearBasket()">Очистить всё</button>
+                    <button class="btn-order" onclick="sendOrder()">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сообщение, если пусто -->
+        <div id="empty-cart" style="display: none;">
+            <h2>В корзине пока ничего нет...</h2>
+            <a href="catalog.html" class="btn-shop">Перейти к покупкам</a>
+        </div>
+    </div>
+
+    <!-- Подключаем логику -->
+    <script src="basket.js"></script>
+</body>
+</html>

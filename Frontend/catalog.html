@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Наш каталог — Магазин</title>
+    <style>
+        /* --- Твои стили с небольшими улучшениями --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 { font-size: 28px; margin-bottom: 10px; }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+            font-size: 0.9em;
+            margin-bottom: 30px;
+        }
+        nav a { color: #666; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        nav li:not(:last-child):after { content: " /"; margin-left: 10px; }
+
+        /* Сетка для товаров (чтобы были в ряд) */
+        #product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            background-color: #eee;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .product-title { font-size: 20px; margin: 10px 0; color: #222; }
+        .product-desc { 
+            color: #777; 
+            font-size: 14px; 
+            line-height: 1.5; 
+            margin-bottom: 15px;
+            flex-grow: 1; /* Чтобы кнопки были на одном уровне */
+        }
+        .product-price { 
+            font-size: 22px; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin: 15px 0; 
+        }
+
+        .btn-add {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background 0.3s;
+        }
+        .btn-add:hover { background-color: #219150; }
+        .btn-add.added { background-color: #34495e; } /* Цвет, когда товар добавлен */
+
+        /* Плашка корзины (в углу) */
+        .cart-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: inherit;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="basket.html" class="cart-status">
+        🛒 Корзина: <span id="cart-count">0</span>
+    </a>
+
+    <h1>Наш каталог</h1>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Каталог</a></li>
+        </ul>
+    </nav>
+
+    <!-- Сюда JS вставит карточки -->
+    <div id="product-list"></div>
+
+    <script>
+        // 1. Твои данные (можно добавить ссылки на свои картинки)
+        const products = [
+            { id: 1, name: "Смартфон X", specs: "6.1', 128GB, iOS", price: 45000, img: "https://mobi-s.ru/wp-content/uploads/2018/01/iphone-foto_0000s_0001s_0003_30030163b2.jpg" },
+            { id: 2, name: "Наушники Pro", specs: "ANC, Bluetooth 5.3", price: 12000, img: "https://ipixel.ru/upload/iblock/401/5vhtwoquvei8kbeb2o664jpg55l2f6ne.jpg" },
+            { id: 3, name: "Смарт-часы 5", specs: "OLED, GPS, Water Resistant", price: 22000, img: "https://irkutsk.xiaomi-sib.ru/media/cache/thumb_540_600/media/product_variant_image/815//012e79f9da8f9554e9f16a3618b14682e2f09952.jpg" },
+            { id: 4, name: "Ультрабук Air", specs: "13.6', M2, 8GB, 256GB", price: 95000, img: "https://img.05.ru/resize/vzTWtRu2yinQHvgbt3x4IhA7-2yYhn-dQG4wqvumzTE//rs:fit:2159:1276:0:0/q:80/bG9jYWw6Ly8vdXBsb2FkL2libG9jay8wMDAwMDE5MzUyMC8xMy5qcGc" },
+            { id: 5, name: "Монитор 4K", specs: "27', IPS, 144Hz", price: 30000, img: "https://www.nix.ru/art/pic/web_news/2022/apr/ps1649147812.jpg" },
+            { id: 6, name: "Товар года", specs: "Национальная премия популярности в России", price: 1000, img: "https://static.tildacdn.com/tild3039-3565-4831-a335-306430306131/_001.jpeg" }
+        ];
+
+        // Загружаем корзину из localStorage
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // 2. Отрисовка каталога
+        function renderProducts() {
+            const container = document.getElementById('product-list');
+            if (!container) return;
+
+            container.innerHTML = products.map(p => `
+                <div class="product-card">
+                    <img src="${p.img}" alt="${p.name}" class="product-image">
+                    <h2 class="product-title">${p.name}</h2>
+                    <p class="product-desc">${p.specs}</p>
+                    <div class="product-price">${p.price.toLocaleString()} ₽</div>
+                    <button class="btn-add" id="btn-${p.id}" onclick="addToCart(${p.id})">В корзину</button>
+                </div>
+            `).join('');
+            updateCounter();
+        }
+
+        // 3. Логика добавления
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const itemInCart = cart.find(item => item.id === id);
+
+            if (itemInCart) {
+                itemInCart.quantity += 1;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCounter();
+
+            // Эффект на кнопке
+            const btn = document.getElementById(`btn-${id}`);
+            const originalText = btn.innerText;
+            btn.innerText = "Добавлено! ✓";
+            btn.classList.add('added');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('added');
+            }, 1000);
+        }
+
+        // Обновление счетчика в углу
+        function updateCounter() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = count;
+        }
+
+        // Запуск
+        document.addEventListener('DOMContentLoaded', renderProducts);
+    </script>
+</body>
+</html>
